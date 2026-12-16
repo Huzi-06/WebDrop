@@ -1,0 +1,3 @@
+import {describe,it,expect} from 'vitest';
+import {validMeta,safeURL,safeName,CHUNK_SIZE,MAX_FILE_SIZE} from './protocol.js';
+describe('transfer metadata',()=>{const meta={id:'12345678-1234-1234-1234-123456789abc',name:'photo.jpg',size:32000,chunkSize:CHUNK_SIZE,total:2};it('accepts valid metadata',()=>expect(validMeta(meta)).toBe(true));it('rejects oversized or inconsistent transfers',()=>{expect(validMeta({...meta,size:MAX_FILE_SIZE+1})).toBe(false);expect(validMeta({...meta,total:1})).toBe(false)});it('sanitizes filenames and links',()=>{expect(safeName('../x')).toBe('.._x');expect(safeURL('javascript:alert(1)')).toBeNull();expect(safeURL('https://example.com/')).toBe('https://example.com/')})});
