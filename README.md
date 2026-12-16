@@ -69,6 +69,8 @@ With the local servers running, `cd frontend && npm run test:e2e` uses installed
 
 Build `frontend` with `npm run build` and serve `frontend/dist` on Cloudflare Pages. Set `VITE_WS_URL` to the production `wss://` endpoint during the build. Deploy `backend/Dockerfile` on a host that supports WebSockets. Set `ALLOWED_ORIGINS` to the exact Pages/custom-domain origin. Keep the backend on one instance because session state is in memory. Scale only after migrating session and pairing state to a shared store. Hosting free tiers may sleep, causing cold starts and missed 15-second pairing targets.
 
+The current `frontend/.env.production` points to `wss://webdrop-zscz.onrender.com/ws`. This URL is public configuration, not a secret. Edit that file if the backend hostname changes. A Cloudflare Pages `VITE_WS_URL` build variable can override it.
+
 Do not publish a TURN relay without authentication and bandwidth quotas. The signaling server is stateless with respect to file content, but the STUN service and hosting provider can observe network metadata. Review [privacy.html](frontend/public/privacy.html) before public deployment and replace it with operator contact details and hosting-specific retention information.
 
 ## Compatibility and limitations
