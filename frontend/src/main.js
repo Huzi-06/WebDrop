@@ -13,7 +13,7 @@ function notice(message){$('#notice').textContent=message;clearTimeout(notice.ti
 function status(s){$('#status').textContent=s;$('#status').dataset.state=s.toLowerCase()}
 const category=/iPhone|Android|Mobile/i.test(navigator.userAgent)?'Phone':/iPad|Tablet/i.test(navigator.userAgent)?'Tablet':'Computer';
 const deviceName=localStorage.getItem('deviceName')||`My ${category}`;
-const wsUrl=import.meta.env.VITE_WS_URL||`${location.protocol==='https:'?'wss:':'ws:'}//${location.host}/ws`;
+const wsUrl=import.meta.env.VITE_WS_URL||(import.meta.env.PROD?'wss://webdrop-zscz.onrender.com/ws':`${location.protocol==='https:'?'wss:':'ws:'}//${location.host}/ws`);
 signaling=new SignalingClient(wsUrl);
 function createPairing(){if(!sessionId)signaling.send('create_pairing')}
 signaling.addEventListener('open',()=>{status('Waiting');signaling.send('register_device',{name:deviceName,category})});
