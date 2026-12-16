@@ -24,7 +24,7 @@ The server keeps pairings, clients, and sessions in memory. A single WebSocket w
 
 ## Local development
 
-Requires Go 1.26+ and Node 22+.
+Requires Go 1.26.12+ and Node 22+.
 
 ```sh
 cd backend
