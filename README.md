@@ -2,6 +2,10 @@
 
 **Anything. Any device. Instantly.** WebDrop connects two browser tabs or devices using a temporary code or QR link. After both devices approve the connection, text and files travel through a WebRTC data channel. The Go server handles pairing and WebRTC signaling; it does not carry file contents.
 
+## Launch video
+
+https://github.com/user-attachments/assets/5547a975-f704-4f72-ac85-2a40010b0c68
+
 ## Current features
 
 - QR and six-digit code pairing with five-minute expiry and explicit approval
